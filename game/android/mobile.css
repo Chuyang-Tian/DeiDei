@@ -296,3 +296,8 @@ dialog.tech-dialog .pause-state h3 {font-size:4.2vh}
 .app[data-page] .ui-input-field>input.ui-text-input {height:100%;min-height:0;font-size:3.65vh}
 .app[data-page] .ui-input-search>input.ui-text-input {font-size:3.15vh}
 .app .archive-screen .archive-search-tools .ui-input-field button {min-width:9vh;min-height:9vh;padding:0}
+.app .solo-levels {display:grid;grid-template-columns:repeat(3,1fr);gap:1vw;margin:3vh 0}
+.app .solo-levels button {display:grid;justify-items:center;align-content:center;gap:1vh;min-height:max(44px,16vh);background:#0a2132d9;border:1px solid #63899b;border-radius:1.8vh;color:#d2eaf4;font-size:4vh;font-weight:800}
+.app .solo-levels button small {font:700 2.7vh monospace}
+.app .solo-levels button[aria-pressed=true] {background:#8cf2ef;color:#082333;border-color:white;box-shadow:0 0 3vh #64e3ee40}
+.app .solo-hint {margin:0;min-height:3em;font-size:3.5vh;color:#dbf4fc;line-height:1.5}

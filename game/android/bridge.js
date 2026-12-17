@@ -66,7 +66,7 @@ function stopEngine() {
     active = false;
 }
 
-function call(op, payload = {}) {
+function call(op, payload = {}, soloLevel = 1) {
     const starting = op === 'start_solo' || op === 'start_tutorial';
     if (!engine) {
         if (!starting) return Promise.resolve(op === 'leave' ? ok(null) : fail('SESSION_CLOSED'));
@@ -92,16 +92,16 @@ function call(op, payload = {}) {
         const id = String(++sequence);
         // A failed start can be retried explicitly. Never replay a move after a timeout.
         pending.set(id, {resolve, op, starting, timer: setTimeout(stopEngine, starting ? 45000 : 10000)});
-        engine.postMessage({v: 1, id, op, payload});
+        engine.postMessage({v: 1, id, op, payload, soloLevel});
     });
 }
 
-async function start(op, profile_id) {
+async function start(op, profile_id, level) {
     const profile = readProfile();
     if (!profile.ok) return profile;
     if (!profile.data || profile.data.local_id !== profile_id) return fail('INVALID_PROFILE');
     const {nickname, avatar_id} = profile.data;
-    return call(op, {profile_id, nickname, avatar_id});
+    return call(op, {profile_id, nickname, avatar_id}, level);
 }
 
 window.desktop = {
@@ -115,7 +115,7 @@ window.desktop = {
     manual: async () => ok(manual),
     quit: async () => { window.Android?.quit(); return ok(null); },
     port: {
-        startSolo: id => start('start_solo', id),
+        startSolo: (id, level) => start('start_solo', id, level),
         startTutorial: id => start('start_tutorial', id),
         submit: (view_id, entry_id) => call('submit', {view_id, entry_id}),
         tutorialNext: view_id => call('tutorial_next', {view_id}),

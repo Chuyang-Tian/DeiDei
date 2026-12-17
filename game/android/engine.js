@@ -9,9 +9,14 @@ async function initialize() {
     py.runPython(`import sys, json
 sys.path[:0] = ['core', 'runtime']
 from deidei_runtime.worker import Worker
+from strategy import GAMES
 worker = Worker()
 def process_request(raw):
-    return json.dumps(worker.handle(json.loads(raw)), ensure_ascii=False)`);
+    request = json.loads(raw)
+    level = request.pop('soloLevel', 1)
+    if request.get('op') == 'start_solo':
+        worker.solo_factory = GAMES.get(level, GAMES[1])
+    return json.dumps(worker.handle(request), ensure_ascii=False)`);
     return py.globals.get('process_request');
 }
 
