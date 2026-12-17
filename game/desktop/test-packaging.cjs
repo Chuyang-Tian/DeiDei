@@ -59,6 +59,8 @@ test('R04 visual assets use an exact local allowlist',()=>{
  assert.ok(fs.existsSync(modulePath),'ui asset resolver must exist');
  const {UI_ASSETS,resolveUiAsset}=require(modulePath);
  const expected={
+  'assets/menu/hall.mp3':'audio/mpeg',
+  'assets/menu/arena.mp3':'audio/mpeg',
   'assets/menu/menu-environment.webp':'image/webp',
   'assets/menu/menu-character.png':'image/png',
   'assets/menu/menu-atmosphere.png':'image/png',

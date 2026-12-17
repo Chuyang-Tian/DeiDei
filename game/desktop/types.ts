@@ -15,7 +15,7 @@ export type Bridge = {
   online: import('./online/types').OnlineBridge;
   profile: { read(): Promise<Reply<Profile|null>>; create(p: ProfileInput): Promise<Reply<Profile>>; update(p: ProfileInput): Promise<Reply<Profile>>; recover(p: ProfileInput & { confirmed: true }): Promise<Reply<Profile>> };
   settings: { apply(p: ProfileInput & { settings: Settings }): Promise<Reply<Profile>> };
-  port: { startSolo(id: string): Promise<Reply<DesktopView>>; startTutorial(id: string): Promise<Reply<DesktopView>>; tutorialNext(id: string): Promise<Reply<DesktopView>>; submit(id: string, entry: string): Promise<Reply<DesktopView>>; getView(): Promise<Reply<DesktopView>>; leave(): Promise<Reply<DesktopView>> };
+  port: { startSolo(id: string, difficulty?: 'rookie'|'standard'|'pressure'): Promise<Reply<DesktopView>>; startTutorial(id: string): Promise<Reply<DesktopView>>; tutorialNext(id: string): Promise<Reply<DesktopView>>; submit(id: string, entry: string): Promise<Reply<DesktopView>>; getView(): Promise<Reply<DesktopView>>; leave(): Promise<Reply<DesktopView>> };
   preview(scene: Scene): Promise<Reply<DesktopView>>;
   manual(): Promise<Reply<Manual>>;
   quit(): Promise<Reply<null>>;

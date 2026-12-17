@@ -31,16 +31,16 @@ class WorkerPort {
       throw error;
     }
   }
-  startSolo(profileId) { return this.start(profileId,'start_solo'); }
+  startSolo(profileId,difficulty) { return this.start(profileId,'start_solo',difficulty); }
   startTutorial(profileId) { return this.start(profileId,'start_tutorial'); }
-  async start(profileId,op) {
+  async start(profileId,op,difficulty) {
     if (profileId !== this.profile.local_id) throw new Error('INVALID_PROFILE');
     if (this.starting) throw new Error('WORKER_BUSY');
     this.starting = true; ++this.generation;
     try {
       await this.bridge.stop();
       this.interrupted = false;
-      return await this.call(op, { profile_id: profileId, nickname: this.profile.nickname, avatar_id: this.profile.avatar_id });
+      return await this.call(op, { profile_id: profileId, nickname: this.profile.nickname, avatar_id: this.profile.avatar_id, ...(difficulty===undefined?{}:{difficulty}) });
     } finally { this.starting = false; }
   }
   submit(view_id, entry_id) { return this.call('submit', { view_id, entry_id }); }

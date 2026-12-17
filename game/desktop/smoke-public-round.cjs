@@ -21,13 +21,14 @@ const output=path.resolve(process.env.DEIDEI_PUBLIC_SMOKE_OUTPUT||path.join(__di
   await page.emulateMedia({reducedMotion:'reduce'});await page.setViewportSize({width:1366,height:768});
   evidence.viewport=await page.evaluate(()=>({width:innerWidth,height:innerHeight,dpr:devicePixelRatio,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches}));
   await page.getByRole('button',{name:/身份进入牌厅/}).click();await page.getByRole('button',{name:/^单人对局/}).waitFor();
+  await page.locator('.difficulty-selector button').first().click();
  };
  try{
   await open('smoke-live-main.cjs');
   await page.getByRole('button',{name:/^单人对局/}).click();
   assert.match(await page.locator('.prepare-screen').innerText(),/随机合法对手/);
   assert.equal(await page.getByRole('button',{name:'不限时',exact:true}).isDisabled(),true);
-  assert.equal(await page.getByRole('group',{name:'选择 AI 强度'}).count(),0);await shot('real-solo-prepare');
+  assert.equal(await page.getByRole('group',{name:'对手难度'}).getByRole('button').count(),3);await shot('real-solo-prepare');
   await page.locator('.prepare-start').click();await page.getByRole('button',{name:/立即进入/}).click();
   await page.locator('.battle-table[data-ready="true"]').waitFor();
   const initial=(await page.evaluate(()=>window.desktop.port.getView())).data;

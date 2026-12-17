@@ -1,5 +1,7 @@
 const MOVE_ASSETS=['Charge','Bi','Def','Three','ThreeDef','BigBi','Reflect','SelfBi','Cloud','Bomb','Xiao','Pragon','PragonDef','Volvo','VolvoDef','RotateThree','XiaoBei','FlipVolvo','Shell','Absorb','NieXiang','NieXiangDef','JuYan','TianLiJun','ZhangXinWei','LiQiang','BombPragon','BombVolvo','BombFlipVolvo','FreeThree','FreeRotateThree','ZengYi','ZengRewardBigBi'];
 const UI_ASSETS=Object.freeze({
+  'assets/menu/hall.mp3':'audio/mpeg',
+  'assets/menu/arena.mp3':'audio/mpeg',
   'index.html':'text/html; charset=utf-8',
   'renderer.js':'text/javascript',
   'style.css':'text/css',

@@ -25,6 +25,7 @@ const output = process.env.DEIDEI_SMOKE_OUTPUT ? path.resolve(process.env.DEIDEI
     await page.getByRole('slider',{name:'音乐音量'}).fill('25');
     await page.getByRole('button',{name:'保存并关闭',exact:true}).click();
     await page.getByRole('button',{name:'单人对局'}).click();
+  await page.locator('.difficulty-selector button').first().click();
     await shot('live-prepare');
     await page.getByRole('button',{name:'开始单人对局',exact:true}).click();
     await page.locator('.table[data-phase="selecting"]').waitFor();

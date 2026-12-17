@@ -234,6 +234,22 @@ class SoloTests(unittest.TestCase):
 
 
 class ProtocolTests(unittest.TestCase):
+    def test_solo_difficulty(self):
+        worker = Worker()
+        for level, name in [('rookie', '临时随机对手'), ('standard', '策略对手'), ('pressure', '博弈对手')]:
+            request = dict(v=1, id='test', op='start_solo', payload=dict(PROFILE, difficulty=level))
+            view = worker.handle(request)['data']
+            self.assertIn(name, [p['nickname'] for p in view['participants']])
+            move = worker.solo.bot_entry
+            self.assertIsNotNone(move)
+            worker.solo.submit(view['view_id'], 'Charge')
+            self.assertEqual(worker.solo.bot_entry, move)
+        request['payload']['difficulty'] = 'invalid'
+        self.assertFalse(worker.handle(request)['ok'])
+        request['op'] = 'start_tutorial'
+        request['payload']['difficulty'] = 'pressure'
+        self.assertFalse(worker.handle(request)['ok'])
+
     def test_protocol_whitelist_lifecycle_and_invalid_shapes(self):
         worker = Worker()
         def call(op, payload=None):

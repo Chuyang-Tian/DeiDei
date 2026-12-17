@@ -35,9 +35,11 @@ const path = require('node:path');
     await page.getByRole('button',{name:/返回主菜单/}).click();
     await page.locator('.app[data-page="menu"]').waitFor();
     await page.getByRole('button',{name:'单人对局'}).click();
+    assert.equal(await page.locator('.difficulty-selector button').count(),3);
+    await page.locator('.difficulty-selector button').first().click();
 
     assert.equal(await page.locator('.difficulty-console h2').innerText(),'随机合法对手');
-    assert.equal(await page.locator('.difficulty-selector').count(),0,'solo preparation must not offer disconnected opponent strengths');
+
     assert.equal(await page.locator('.prepare-time button').count(),1);
     const unlimited = page.getByRole('button',{name:'不限时',exact:true});
     assert.equal(await unlimited.isDisabled(),true,'the current solo turn limit is fixed');

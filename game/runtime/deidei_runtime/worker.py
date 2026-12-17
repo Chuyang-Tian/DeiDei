@@ -5,6 +5,8 @@ import sys
 import unicodedata
 
 from .solo import SoloGame
+from .standard import StandardGame
+from .strategy import StrategicGame
 from .tutorial import TutorialGame
 from .opponent import ENTRY_MAP, OPPONENT_ID
 
@@ -33,6 +35,13 @@ class Worker:
                     or not isinstance(request["op"], str) or request["op"] not in FIELDS):
                 raise ValueError("INVALID_REQUEST")
             op, payload = request["op"], request["payload"]
+            factory = self.solo_factory
+            if op == "start_solo" and isinstance(payload, dict) and "difficulty" in payload:
+                payload = payload.copy()
+                level = payload.pop("difficulty")
+                if level not in ("rookie", "standard", "pressure"):
+                    raise ValueError("INVALID_REQUEST")
+                factory = {"rookie": self.solo_factory, "standard": StandardGame, "pressure": StrategicGame}[level]
             if not isinstance(payload, dict) or set(payload) != FIELDS[op]:
                 raise ValueError("INVALID_REQUEST")
             if self.stopping:
@@ -45,7 +54,7 @@ class Worker:
                         or payload["profile_id"] == "bot_local" or not valid_text(payload["nickname"], 20)
                         or not payload["nickname"].strip() or payload["avatar_id"] not in ("leaf", "sun", "moon", "star")):
                     raise ValueError("INVALID_PROFILE")
-                new = TutorialGame(payload) if op == "start_tutorial" else self.solo_factory(payload)
+                new = TutorialGame(payload) if op == "start_tutorial" else factory(payload)
                 if self.solo:
                     self.solo.leave()
                 self.solo = new
