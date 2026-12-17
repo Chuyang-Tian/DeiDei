@@ -1,0 +1,9 @@
+node_modules/
+out/
+web/
+*.apk
+*.jks
+*.keystore
+*.idsig
+*.log
+.DS_Store

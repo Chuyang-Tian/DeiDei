@@ -1,0 +1,8 @@
+<resources>
+    <color name="cover_dark">#0B1319</color>
+    <style name="BaseGame" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@drawable/launch</item>
+        <item name="android:colorAccent">#91DDE6</item>
+    </style>
+    <style name="Game" parent="BaseGame"/>
+</resources>

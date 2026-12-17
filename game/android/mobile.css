@@ -1,0 +1,298 @@
+:root { -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent }
+body, button, button * { touch-action:manipulation; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none }
+input, textarea { -webkit-user-select:text; user-select:text }
+.boot { height:100vh; display:grid; place-content:center; gap:22px; text-align:center; background:#07121d; color:#e4f5ff; font-size:28px }
+.boot small { color:#aec6d5; font-size:19px }
+.battle-table .battle-arena[hidden] { display:none }
+
+/* Fit the controls to the visible height, independent of the desktop 710px breakpoint. */
+.app[data-page=table] .battle-table {
+  height:100vh; min-height:0; gap:1vh; padding:1.1vh 2.15vw 1.5vh;
+}
+.app .battle-hud { flex:0 0 11.8vh; height:auto; min-height:0; background:none }
+.app .battle-hud .battle-hud-button {
+  min-width:9.5vw; height:11.6vh; padding:0 1.65vw; font-size:3.55vh;
+  justify-content:center; gap:.65vw; color:#f0faff;
+}
+.app .battle-hud-button b {font-size:inherit;letter-spacing:.04em}
+.app .battle-hud-button i {font-size:3.9vh}
+.app .battle-hud-actions {gap:1.15vw}
+.app .battle-status { display:flex; justify-content:center; align-items:baseline; gap:1vw; min-width:0 }
+.app .battle-status span {font-size:3.4vh;color:#b4cad1;letter-spacing:.04em}
+.app .battle-status strong {font-size:4.4vh;letter-spacing:.05em}
+.app .battle-table[data-frozen=true] .touch-deck {filter:saturate(.25);opacity:.65}
+.app .battle-table .battle-arena[hidden] {display:none!important}
+
+/* Three fixed rows keep every move one tap away, with its cost and full art below. */
+.touch-deck {flex:1;min-height:0;display:grid;grid-template-rows:10.2vh 1fr 16.5vh;gap:1.5vh;position:relative;z-index:8}
+.touch-stock {margin:0;padding:0 2vw;display:flex;align-items:center;justify-content:space-evenly;list-style:none;
+  border-block:1px solid #95d2e334;background:linear-gradient(90deg,transparent,#0c2131df 14%,#0d1d2fdc 82%,transparent)}
+.touch-stock li {display:flex;align-items:center;gap:.7vw}
+.touch-stock img {width:8.1vh;height:8.1vh;object-fit:contain}
+.touch-stock span {color:#bad0dc;font-size:3.15vh}
+.touch-stock strong {font-size:4.4vh;font-variant-numeric:tabular-nums;color:#fff}
+.touch-stock li:first-child strong {color:#ffe3ac}
+.touch-groups {display:grid;grid-template-columns:6fr 3fr 2fr;gap:1.1vw;min-height:0}
+.touch-group {display:flex;flex-direction:column;min-width:0;min-height:0}
+.touch-group.attack {--n:6;--accent:#ff9d98;--tone:169,42,43}
+.touch-group.defense {--n:3;--accent:#8ecaff;--tone:19,87,178}
+.touch-group.skill {--n:2;--accent:#b6e7ad;--tone:34,115,70}
+.touch-group h3 {background:none;margin:0 0 1vh;display:flex;align-items:center;gap:.65vw;line-height:5.6vh;letter-spacing:.06em;color:var(--accent);font-weight:650;font-size:3.4vh}
+.touch-group h3 span {color:#dce5ed;font-size:2.7vh;font-weight:500;letter-spacing:.02em}
+.touch-group h3::after {content:'';height:2px;flex:1;background:linear-gradient(90deg,var(--accent),transparent);opacity:.45}
+.touch-grid {min-height:0;flex:1;display:grid;grid-template:repeat(3,minmax(0,1fr)) / repeat(var(--n),minmax(0,1fr));gap:1vh .45vw}
+.touch-grid button.touch-card {position:relative;min-width:0;min-height:0;display:grid;place-items:center;
+  grid-template-rows:minmax(0,1fr) auto;gap:.25vh;border:1px solid rgba(var(--tone),.9);border-radius:1vh;
+  padding:.55vh .15vw 1vh;color:white;overflow:hidden;
+  background:radial-gradient(ellipse at 50% -34%,rgba(var(--tone),.92),transparent 88%),linear-gradient(145deg,#1b2e40ec,#091422f7);
+  box-shadow:inset 0 1px 0 #ffffff30}
+.touch-card img {width:100%;height:100%;min-height:0;object-fit:contain}
+.touch-card strong {font-size:min(1.72vw,3.6vh);line-height:1.15;white-space:nowrap;letter-spacing:0;font-weight:650;text-shadow:0 1px 4px #000}
+.touch-card strong.wide {font-size:min(1.45vw,3.25vh)}
+.touch-card small {position:absolute;top:.65vh;left:.28vw;font-size:min(1.35vw,2.7vh);padding:.15vh .28vw;line-height:1.15;
+  background:#0c1320da;color:#ffde99;border:1px solid #ffe9aa52;border-radius:.4vh;pointer-events:none}
+.touch-grid button.touch-card.locked {color:#98aabd;border-color:#52647860;box-shadow:none;background:linear-gradient(130deg,#15212edb,#0b141ef2)}
+.touch-card.locked img {filter:saturate(.38);opacity:.5}
+.touch-card.locked small {color:#b8c3c7;border-color:#6a737859}
+.touch-grid .touch-card[aria-pressed=true] {outline:3px solid #c2fbff;outline-offset:-3px;background:linear-gradient(125deg,#195068,#0b303e);box-shadow:inset 0 0 24px #6be3f94a}
+.touch-grid .touch-card[aria-pressed=true]::after {content:'✓';position:absolute;top:0;right:0;background:#c2fbff;color:#072031;font-size:3.2vh;line-height:4.5vh;width:4.5vh;border-bottom-left-radius:1.2vh;font-weight:800}
+.touch-card:active,.touch-read:active,.touch-submit:active:not(:disabled) {filter:brightness(1.3)}
+.touch-actions {display:flex;align-items:stretch;justify-content:space-between;gap:2vw;min-height:0;
+  background:linear-gradient(100deg,#0c1a26ef,#0c203000);border-top:1px solid #a8ddea45}
+.touch-help,.touch-read span {display:grid;align-content:center;text-align:left;gap:.85vh}
+.touch-help {padding-left:1.35vw}
+.touch-help strong,.touch-read strong {font-size:clamp(18px,3.7vh,30px);color:white;line-height:1.15}
+.touch-help span,.touch-read small {font-size:3.15vh;color:#acceda;line-height:1.25}
+.touch-actions button.touch-read {flex:1;display:flex;align-items:center;gap:1.6vw;padding:0 1.4vw;border:0;background:linear-gradient(90deg,#2545556b,transparent)}
+.touch-read img {height:95%;width:11vh;object-fit:contain}
+.touch-read em {font-style:normal;font-size:3.35vh;color:#9ee3ec;margin-left:auto}
+.touch-actions button.touch-submit {align-self:center;min-width:21vw;height:14vh;padding:0 3vw;font-size:4.6vh;font-weight:700;letter-spacing:.07em;
+  border:1px solid #ff919b;border-radius:0;color:white;background:linear-gradient(110deg,#ee3c53,#bb1436);
+  clip-path:polygon(0 0,96% 0,100% 22%,100% 100%,4% 100%,0 78%)}
+.touch-actions button.touch-submit:disabled {background:#25333f;color:#95a6b2;border-color:#415160;opacity:1}
+dialog.tech-dialog.move-info {width:min(80vw,1050px);max-height:90vh}
+.move-info section {display:grid;grid-template-columns:22% 1fr;gap:2vw;align-items:center}
+.move-info img {width:100%;max-height:48vh;object-fit:contain}
+.move-info section div {font-size:3.5vh;line-height:1.52}
+.move-info p {margin:1.6vh 0}
+.move-info .can-play {color:#95ebb7}
+.move-info .cannot-play {color:#ffb3b5}
+.move-info dl {margin:0;display:grid;grid-template-columns:auto 1fr;gap:.6vh 1.3vw}
+.move-info dt {color:#9abba9}
+.move-info section dd {margin:0;color:#f8ffff}
+
+/* Player setup and primary navigation */
+.app .welcome-tools button,.app .welcome-film-controls button {min-height:10.8vh;min-width:11vh;font-size:3.15vh}
+.app .welcome-action {min-height:12vh;font-size:4vh}
+.app .welcome-scene[data-stage=name] .welcome-card {height:92vh;width:min(49vw,83vh);transform:translate(-50%,-50%)}
+.app .welcome-card-front {padding:3.1vh 3.2vw}
+.app .welcome-card-front h2 {font-size:5.4vh;margin:0 0 2vh}
+.app .welcome-card-front .welcome-action {font-size:3.9vh;min-height:11.5vh}
+.app .welcome-card-front .welcome-levels legend,.app .welcome-card-front .label,.app .welcome-card-front label,.app .welcome-card-front .welcome-level-note {font-size:3.25vh}
+.app .welcome-card-front input.ui-text-input {font-size:4vh;height:10.5vh}
+.app .welcome-card-front .avatars {gap:1.1vw;justify-content:space-between;margin:1vh 0 2.5vh}
+.app .welcome-card-front .avatars button {height:11.6vh;width:13.2vh}
+.app .welcome-card-front .avatars .avatar {width:8vh;height:8vh}
+.app .welcome-card-front .identity-error,.app .welcome-card-front p,.app .welcome-card-front .welcome-reload {font-size:2.9vh;margin:1vh 0;line-height:1.2}
+.app .welcome-level-face strong {font-size:3.6vh}
+.app .welcome-level-face {min-height:22vh}
+.app .welcome-identity {margin:1vh 0 3vh;font-size:3.6vh}
+.app .welcome-identity strong {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.app .welcome-card-front .welcome-level-note {margin:1vh 0 3vh}
+.app .menu-layout {padding:3vh 5vw;grid-template-columns:1fr min(38vw,88vh);height:100vh}
+.app .menu-rail {width:100%;padding:0;max-width:none}
+.app .menu-rail header {margin-bottom:2vh;padding-bottom:1.4vh}
+.app .menu-rail header>strong {font-size:4.3vh;margin:1.45vh 0 0}
+.app .menu-rail header>small {display:none}
+.app .menu-kicker span,.app .menu-kicker em,.app .menu-rail footer span,.app .menu-rail footer small {font-size:2.55vh}
+.app .menu-options {gap:1.1vh}
+.app .menu-options .menu-option {height:14.2vh;padding:1.3vh 2vw}
+.app .menu-options .menu-option b {font-size:4.15vh}
+.app .menu-options .menu-option small {font-size:3vh;margin-top:.5vh}
+.app .menu-options .menu-option em {font-size:2.8vh}
+.app .menu-options .menu-option-secondary:disabled {opacity:1;filter:none;background:linear-gradient(110deg,#1a3340dd,#0c1f2df5);border-left:3px solid #5d8b9e;color:#c6d3dc}
+.app .menu-option-secondary:disabled small {color:#9ec0d0}
+.app .menu-options .menu-option-minor {height:10.9vh;padding-inline:1vw}
+.app .menu-options .menu-option-minor b {font-size:3.75vh;color:#f3f9ff}
+.app .menu-rail footer {grid-template-columns:auto 1fr auto;margin-top:1.5vh;padding-top:1.5vh}
+.app .prepare-config {grid-template-columns:1fr 1fr;gap:1vw}
+.app .prepare-config div {display:grid;gap:1vh;color:#9cc8d9;font-size:3.3vh}
+.app .prepare-config strong {color:#fff;font-size:4.4vh}
+.app .prepare-intro h1 {font-size:7.6vh}
+.app .prepare-intro p,.app .difficulty-readout p {font-size:3.45vh;color:#d1e3ea;line-height:1.45}
+.app .difficulty-readout p {background:#07131d99;padding:1vh}
+.app .prepare-intro span,.app .difficulty-console header span,.app .difficulty-readout span,.app .prepare-self small {font-size:2.8vh}
+.app .prepare-self strong,.app .difficulty-console h2 {font-size:4.1vh}
+.app .prepare-start {min-width:24vw;min-height:13.4vh}
+.app .prepare-start span {font-size:4.8vh}
+.app .cinematic-skip,.app button.ui-back {min-height:11vh;font-size:3.35vh}
+.app button.ui-back span {font-size:3.35vh}
+.app .cinematic-skip {width:auto;min-width:21vw}
+.app .result-actions button {height:12.2vh;font-size:3.6vh}
+.app .result-actions button small {display:none}
+
+/* Dialog controls are also used by Android Back. */
+dialog.tech-dialog .dialog-close {width:11.5vh;height:11.5vh;top:0}
+dialog.tech-dialog .dialog-close i {top:50%;left:28%;width:44%;height:2px}
+dialog.tech-dialog .dialog-head {min-height:12vh;margin-bottom:2vh;display:flex;align-items:center}
+dialog.tech-dialog .dialog-index {display:none}
+dialog.tech-dialog .dialog-head h2 {font-size:4.3vh}
+dialog.tech-dialog>p,.tech-dialog .pause-state p {font-size:3.6vh;line-height:1.4}
+dialog.tech-dialog>button,.tech-dialog .pause-actions button {min-height:11.8vh;font-size:3.5vh}
+dialog.tech-dialog .pause-actions small {display:none}
+dialog.tech-dialog:not(.move-info):not(.situation-dialog) {width:min(74vw,960px);max-height:91vh;overflow-y:auto}
+dialog.tech-dialog .pause-state h3 {font-size:4.2vh}
+.app .error {font-size:3.3vh;max-width:86vw}
+.app .error button {min-height:9vh;min-width:10vh}
+
+/* The guided game uses the original three-card operation path. */
+.app .battle-table[data-tutorial=true] .tutorial-coach {padding:1.5vh 1.4vw;gap:1vw}
+.app .tutorial-coach h2 {font-size:4vh;line-height:1.1}
+.app .tutorial-coach p {font-size:3.4vh;max-width:100%;line-height:1.35}
+.app .tutorial-coach .tutorial-kicker,.app .tutorial-coach .tutorial-resource-readout {font-size:2.95vh}
+.app .tutorial-coach nav:empty {display:none}
+.app .tutorial-coach nav button {min-height:12vh;font-size:3.65vh}
+.app .battle-table[data-tutorial=true]:is([data-phase=selecting],[data-phase=error]) .battle-arena {flex:0 0 20vh}
+.app .battle-table[data-tutorial=true] .selection-stage .selection-card {width:13vh;height:17.5vh;padding:0}
+.app .battle-table[data-tutorial=true] .selection-history {display:none}
+.app .battle-table[data-tutorial=true] .battle-resources,.app .battle-table[data-tutorial=true] .battle-turn {display:none}
+.app .battle-table[data-tutorial=true] .battle-cards {width:96%;margin:0 auto;gap:1.3vw;min-height:0}
+.app .battle-table[data-tutorial=true] .battle-cards .card-group h3 {height:5vh;line-height:5vh;font-size:3vh;margin-bottom:2vh}
+.app .battle-table[data-tutorial=true] .battle-cards .card-pick strong {font-size:4.5vh}
+.app .battle-table[data-tutorial=true] .battle-cards .card-pick {padding:1.4vh;gap:.8vw}
+.app .tutorial-card-note {font-size:3.2vh}
+.app .battle-table[data-tutorial=true] .battle-actions {height:13vh;display:flex;justify-content:space-between;align-items:center;gap:2vw}
+.app .battle-table[data-tutorial=true] .battle-actions small {font-size:3.25vh;color:#c1d4de}
+.app .battle-table[data-tutorial=true] .battle-actions>span {display:none}
+.app .battle-table[data-tutorial=true] .battle-actions button {width:22vw;height:12vh;font-size:4.1vh}
+.app .battle-table[data-tutorial=true] [data-tutorial-target=true]::after {font-size:2.8vh;top:-4.7vh}
+.app .battle-table[data-tutorial=true] .battle-actions [data-tutorial-target=true]::after {left:-24%;top:50%;transform:translate(-50%,-50%)}
+.app .battle-table[data-tutorial=true]:is([data-phase=submitting],[data-phase=revealed]) .battle-arena {flex:1 1 0}
+.app .battle-table[data-tutorial=true]:is([data-phase=submitting],[data-phase=revealed]) .battle-operation {display:none}
+
+/* Keep navigation labels inside their hit areas, including 16:9 phones. */
+.app button.ui-back {
+  width:max-content; max-width:none; padding:0 1.65vw; gap:.65vw;
+}
+.app button.ui-back::before {font-size:5vh;line-height:1}
+.app .prepare-intro p {max-width:none}
+.app .prepare-overview {gap:3.2vh}
+.app .welcome-card-front .ui-input-field input.ui-text-input {height:11vh;min-height:11vh;font-size:3.85vh}
+.app .welcome-card-front {backdrop-filter:none}
+.app .welcome-scene[data-stage=name] .welcome-card-turn {transform:rotateY(180deg)}
+.app .welcome-card-front .welcome-reload {min-height:8vh}
+.app .touch-deck .move-info dl dt {color:#b3cfdf;font-size:3.1vh}
+.app dialog.tech-dialog.tech-dialog>button:not(.dialog-close) {font-size:3.5vh;padding:1.3vh 2vw;min-width:15vw}
+.app dialog.tech-dialog .pause-actions button {font-size:3.65vh}
+.app dialog.tech-dialog button.dialog-close {width:12vh;height:12vh}
+
+/* Opposing cards sit side by side on landscape screens, leaving the clock clear. */
+.app .battle-table:is([data-phase=revealed],[data-phase=submitting],[data-phase=result]) .battle-arena[data-seat-count="2"] {
+  --played-card-width:clamp(110px,20vw,32vh);
+  flex:1 1 auto;min-height:0;
+}
+.app .battle-table:is([data-phase=revealed],[data-phase=submitting],[data-phase=result]) .battle-operation,
+.app .battle-table:is([data-phase=revealed],[data-phase=submitting],[data-phase=result]) .spectating {display:none}
+.app .battle-table:is([data-phase=revealed],[data-phase=submitting],[data-phase=result]) .battle-arena .arena-seat {
+  width:30vw;height:100%;top:0;bottom:auto;left:24%;flex-direction:column;
+  justify-content:center;transform:translateX(-50%);gap:1.7vh;
+}
+.app .battle-table:is([data-phase=revealed],[data-phase=submitting],[data-phase=result]) .battle-arena .opponent-seat {left:76%}
+.app .battle-table:is([data-phase=revealed],[data-phase=submitting],[data-phase=result]) .arena-seat .move-trail {
+  order:0;flex:0 0 auto;height:min(43vh,56%);width:100%;
+}
+.app .battle-table:is([data-phase=revealed],[data-phase=submitting],[data-phase=result]) .arena-seat .seat-profile {
+  order:1;max-width:100%;
+}
+.app .battle-arena[data-seat-count="2"] .seat-profile>header>strong {font-size:3.8vh;max-width:22vw}
+.app .battle-arena[data-seat-count="2"] .seat-profile .avatar {width:7.5vh;height:7.5vh}
+.app .battle-table[data-tutorial=true]:is([data-phase=revealed],[data-phase=submitting]) .battle-arena[data-seat-count="2"] {--played-card-width:22vh}
+.app .battle-table[data-phase=revealed] .arena-countdown>strong {font-size:3.35vh;white-space:nowrap}
+.app .battle-table[data-phase=revealed] .arena-countdown>span {font-size:10vh}
+.app .battle-table[data-tutorial=true] .battle-actions [data-tutorial-target=true]::after {content:'点这里 →'}
+.app .battle-table[data-tutorial=true] .battle-cards .card.selected::after {font-size:2.9vh}
+.app .battle-table[data-tutorial=true] .battle-cards .card-group h3 span {display:none}
+.app .battle-table[data-tutorial=true] .battle-cards .card-pick img {max-height:10.5vh}
+.app .battle-table[data-tutorial=true] .tutorial-coach nav {flex-direction:column}
+.app .battle-table[data-tutorial=true] .tutorial-coach[data-stage=complete] nav button {min-height:10vh}
+.app .battle-table[data-tutorial=true] .tutorial-coach[data-stage=complete] .ui-back {width:100%}
+
+.app .settings-layout,.app .settings-layout:has(.settings-content[data-tab]) {
+  width:100%;min-height:0;height:100vh;overflow:hidden;
+  grid-template-columns:20vw minmax(0,1fr);grid-template-rows:12vh minmax(0,1fr);padding:3vh 4vw;gap:3vh 2vw;
+}
+.app .settings-heading {display:flex;align-items:center;gap:2.4vw;padding:0;border:0}
+.app .settings-heading h1 {font-size:5.8vh;margin:0}
+.app .settings-heading>span,.app .settings-content>header>span,.app .settings-layout>nav button small {display:none}
+.app .settings-heading p {font-size:3.25vh;display:block}
+.app .settings-layout>nav {background:#07131edb;padding:1vh;align-self:stretch;justify-content:space-evenly;gap:0}
+.app .settings-layout>nav button {width:100%;min-height:13vh;padding:0 1.7vw;display:flex;justify-content:center;color:#adc9d9}
+.app .settings-layout>nav button[aria-pressed=true] {background:linear-gradient(95deg,#88263cba,transparent);color:white;transform:none}
+.app .settings-layout>nav button span {font-size:4vh}
+.app .settings-content {min-width:0;min-height:0;padding:2vh 2.6vw;background:#0a1724e8}
+.app .settings-content>header {padding:0 0 1vh}
+.app .settings-content h2 {font-size:4.3vh;margin:0}
+.app .settings-content .settings-scroll {min-height:0;padding-block:1.5vh;overflow:auto}
+.app .settings-content .settings-tab-panel :is(p,label,label>span,.label,.ui-select,.ui-text-input) {font-size:3.45vh}
+.app .settings-content .settings-tab-panel :is(p,small) {line-height:1.5;color:#b6ccd6}
+.app .settings-content .settings-tab-panel :is(small,.card-style-note,.card-style-choice-heading small) {font-size:3vh}
+.app .settings-tab-panel>.graphics-panel>label {margin:2vh 0}
+.app .settings-content .settings-tab-panel .ui-select {height:10.5vh;font-size:3.6vh}
+.app .settings-tab-panel .ui-text-input {min-height:11vh}
+.app .settings-tab-panel .avatars button {min-width:12vh;min-height:12vh}
+.app .settings-tab-panel .avatars button .avatar {width:8vh;height:8vh}
+.app .settings-content>footer {flex:none;margin:0;padding:1.5vh 0 0;gap:1vw}
+.app .settings-content>footer>span {font-size:2.9vh}
+.app .settings-content .settings-action {min-height:11vh;padding:1vh 1.9vw}
+.app .settings-content .settings-action span {font-size:3.6vh}
+.app .settings-range {margin:1vh 0}
+.app .settings-range>span {margin:0}
+.app .settings-range input[type=range] {height:10vh;background-size:100% 5px;background-position:center;background-repeat:no-repeat}
+.app .settings-range input[type=range]::-webkit-slider-thumb {width:5.6vh;height:5.6vh}
+.app .settings-content .card-style-choice-heading strong {font-size:3.85vh}
+
+.app .archive-screen {height:100vh;padding:2.7vh 2.6vw;gap:2.2vh}
+.app .archive-heading {grid-template-columns:auto 1fr auto;gap:1.25vw}
+.app .archive-heading nav {flex-wrap:nowrap;gap:.6vw}
+.app .archive-heading h1 {font-size:4.5vh}
+.app .archive-heading>div>span,.app .archive-heading p {display:none}
+.app .archive-heading nav button,.app .archive-categories button,.app .archive-search-tools button {
+  padding:0 1.15vw;font-size:min(3.25vh,1.75vw);min-height:10.5vh;white-space:nowrap
+}
+.app .archive-workspace {grid-template-columns:33% minmax(0,1fr);gap:2.1vw}
+.app .archive-screen .archive-search-tools input {height:10.5vh;font-size:3.2vh}
+.app .archive-screen .archive-detail-scroll {padding:2.3vh 1.9vw 4vh}
+.app .archive-detail-scroll :is(p,li,button,summary,.archive-costs dd) {font-size:3.35vh;line-height:1.45}
+.app .archive-detail-scroll :is(h3,h4) {font-size:3.75vh}
+.app .archive-detail-scroll :is(dt,small,.archive-kicker) {font-size:2.85vh}
+.app .archive-detail-scroll button {min-height:10.4vh}
+.app .archive-detail-scroll .archive-card-title h2 {font-size:4.6vh}
+.app .archive-screen .archive-stack-item strong {font-size:3.6vh}
+.app .archive-screen .archive-icon-tile {min-height:13vh}
+.app .archive-card-tabs button {padding-inline:1vw}
+.app .archive-screen .archive-categories {gap:.45vw}
+
+.app dialog.situation-dialog {width:93vw;height:94vh;max-width:none;padding:1.5vh 2.5vw 2vh}
+.app .situation-dialog .dialog-head {padding:1vh 0;margin-bottom:1vh}
+.app .situation-overview {margin:0 0 1.6vh;padding:0 0 1.4vh}
+.app .situation-overview>span,.app .situation-overview>small,.app .situation-grid .situation-empty {font-size:3vh}
+.app .situation-grid {gap:2vw;grid-template-columns:54% 1fr}
+.app .situation-grid section>header {margin:0 0 1.15vh}
+.app .situation-grid section>header>span {font-size:3.45vh}
+.app .situation-player-list>article {grid-template-columns:1fr;padding:1.1vh 1vw;gap:1vh}
+.app .situation-player-list article>header span {display:flex;align-items:center;gap:1vw;min-width:0}
+.app .situation-player-list article>header strong {font-size:3.45vh;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.app .situation-player-list article>header small {font-size:2.65vh;flex:none}
+.app .situation-player-list article>footer {font-size:2.8vh;gap:1vw;color:#a2b9c4}
+.app .situation-player-list article>ul li {grid-template-columns:3vw 1fr}
+.app .situation-player-list article>ul img {width:3vw;height:3vw}
+.app .situation-player-list article>ul span {font-size:2.7vh;color:#a2b9c4}
+.app .situation-player-list article>ul strong {font-size:3.2vh}
+.app .situation-timeline>ol>li>div>span,.app .situation-timeline article span small {font-size:2.9vh;color:#a2b9c4}
+.app .situation-timeline article {height:auto;grid-template-columns:5vh 1fr 6.5vh;gap:1vw;padding:.75vh}
+.app .situation-timeline article span strong {font-size:3.4vh}
+.app .situation-timeline article>img {width:6.5vh;height:6.5vh}
+.app[data-page] .ui-input-field {height:11vh}
+.app[data-page] .ui-input-field>input.ui-text-input {height:100%;min-height:0;font-size:3.65vh}
+.app[data-page] .ui-input-search>input.ui-text-input {font-size:3.15vh}
+.app .archive-screen .archive-search-tools .ui-input-field button {min-width:9vh;min-height:9vh;padding:0}
