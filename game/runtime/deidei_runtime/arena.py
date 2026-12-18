@@ -5,11 +5,11 @@ import re
 from functools import lru_cache
 from deidei_core.api import new_match, resolve_round
 from deidei_core.entries import ENTRY_MAP
-from . import master, standard, strategy
+from . import equilibrium, master, standard, strategy
 from .opponent import needs_token
 
 SEATS = ('left', 'right')
-LEVELS = ('rookie', 'standard', 'pressure', 'master')
+LEVELS = ('rookie', 'standard', 'pressure', 'master', 'equilibrium', 'counter')
 OPS = {'=': operator.eq, '!=': operator.ne, '<': operator.lt, '<=': operator.le,
        '>': operator.gt, '>=': operator.ge}
 NUMBERS = ('dd', 'nx', 'bombs', 'light', 'boost', 'liq', 'copy', 'cloud')
@@ -94,6 +94,8 @@ def custom(code, state, mine, theirs, history, rng):
 
 
 def choose(code, state, history, rng):
+    if code in ('equilibrium', 'counter'):
+        return equilibrium.pick(state, history, rng, use_book=code == 'equilibrium')
     if code == 'master':
         return master.pick(state, history, rng)
     mine = master.legal(state, master.BOT)

@@ -8,6 +8,7 @@ from .solo import SoloGame
 from .standard import StandardGame
 from .strategy import StrategicGame
 from .master import MasterGame
+from .equilibrium import EquilibriumGame
 from .arena import run as run_arena
 from .tutorial import TutorialGame
 from .opponent import ENTRY_MAP, OPPONENT_ID
@@ -43,10 +44,11 @@ class Worker:
             if op == "start_solo" and isinstance(payload, dict) and "difficulty" in payload:
                 payload = payload.copy()
                 level = payload.pop("difficulty")
-                if level not in ("rookie", "standard", "pressure", "master"):
+                if level not in ("rookie", "standard", "pressure", "master", "equilibrium"):
                     raise ValueError("INVALID_REQUEST")
                 factory = {"rookie": self.solo_factory, "standard": StandardGame,
-                           "pressure": StrategicGame, "master": MasterGame}[level]
+                           "pressure": StrategicGame, "master": MasterGame,
+                           "equilibrium": EquilibriumGame}[level]
             if not isinstance(payload, dict) or set(payload) != FIELDS[op]:
                 raise ValueError("INVALID_REQUEST")
             if self.stopping:

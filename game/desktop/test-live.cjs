@@ -123,6 +123,24 @@ test('idle real worker exit is detected before any read can respawn it',async()=
   } finally {await port.close();}
 });
 
+test('old arena boards keep submitted algorithms and scores when adding the new bot',async t=>{
+  const {Arena}=require('./arena.cjs');
+  const fs=require('node:fs/promises');
+  const path=require('node:path');
+  const dir=await fs.mkdtemp(path.join(require('node:os').tmpdir(),'deidei-upgrade-'));
+  const arena=new Arena(dir);
+  t.after(async()=>{await arena.close();await fs.rm(dir,{recursive:true,force:true});});
+  const user={id:'custom',name:'九拍',code:'* -> Def',w:5,l:2,d:1};
+  const file=path.join(dir,'arena-v1.json');
+  await fs.writeFile(file,JSON.stringify({players:[user],games:[],total:8}));
+  const board=await arena.run({op:'read'});
+  assert.deepEqual(board.players[0],user);
+  assert.equal(board.total,8);
+  assert.notEqual(board.players.find(p=>p.id==='equilibrium').name,user.name);
+  await fs.writeFile(file,JSON.stringify(board));
+  assert.deepEqual(await arena.run({op:'read'}),board);
+});
+
 test('arena counts simultaneous illegal moves as two losses and no draw',async t=>{
   const {Arena}=require('./arena.cjs');
   const fs=require('node:fs/promises');

@@ -19,7 +19,7 @@ const count=(p:Player)=>p.w+p.d+p.l;
 
 export function Arena({manual,onExit}:{manual:Manual;onExit:()=>void}){
  const [board,setBoard]=useState<Board>({players:[],games:[],total:0});
- const [left,setLeft]=useState('master'),[right,setRight]=useState('pressure');
+ const [left,setLeft]=useState('equilibrium'),[right,setRight]=useState('master');
  const [seed,setSeed]=useState('12000'),[pairs,setPairs]=useState(5);
  const [busy,setBusy]=useState(false),[message,setMessage]=useState(''),[problem,setProblem]=useState('');
  const [draft,setDraft]=useState(''),[code,setCode]=useState(presets[0][1]);

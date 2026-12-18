@@ -4,6 +4,10 @@ const path = require('node:path');
 const {randomUUID} = require('node:crypto');
 const {WorkerBridge} = require('./worker-bridge.cjs');
 const {workerLaunch} = require('./worker-launch.cjs');
+const opponents = [
+  ['rookie','简单'], ['standard','标准'], ['pressure','困难'], ['master','大师'],
+  ['equilibrium','九拍'], ['counter','读招版']
+];
 
 class Arena {
   constructor(directory, context={}) {
@@ -14,14 +18,21 @@ class Arena {
     this.busy = false;
   }
   async load() {
+    let board;
     try {
-      return JSON.parse(await fs.readFile(this.file,'utf8'));
+      board = JSON.parse(await fs.readFile(this.file,'utf8'));
     } catch (error) {
       if (error.code!=='ENOENT') throw new Error('BOARD_READ');
-      return {players: ['简单','标准','困难','大师'].map((name,i)=>({
-        id:['rookie','standard','pressure','master'][i],name,w:0,l:0,d:0
-      })),games:[],total:0};
+      board = {players:[],games:[],total:0};
     }
+    // Preserve local programs, totals, and old replay IDs on upgrades.
+    for (const [id,label] of opponents) {
+      if (board.players.some(p=>p.id===id)) continue;
+      let name=label;
+      for (let n=1;board.players.some(p=>p.name===name);n++) name=label+'·内置'+n;
+      board.players.push({id,name,w:0,l:0,d:0});
+    }
+    return board;
   }
   async run(req) {
     if (this.busy) throw new Error('ARENA_BUSY');
