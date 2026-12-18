@@ -2,9 +2,11 @@
 
 把高中课间的拍手游戏，继续做成朋友之间能玩的游戏。
 
-当前是 React/Electron 桌面游戏：本机 Python worker 调用独立 classic-1.0.1 的 33 招核心；好友房已有 rooms-1.1 客户端与独立判定服务。单人对手提供随机、资源策略和攻防推演三档难度，没有使用旧机器学习模型。
+当前是 React/Electron 桌面游戏：本机 Python worker 调用独立 classic-1.0.1 的 33 招核心；好友房已有 rooms-1.1 客户端与独立判定服务。单人对手提供简单、标准、困难、大师四档难度，没有使用旧机器学习模型。
 
 2026-10-06：前端统一起点接入新版牌面／原版切换、画面设置与图鉴后续迭代，所有返回入口使用共享组件。后续从最新 main 继续开发；实际验证见 [整合记录](docs/results/frontend-main-20261006/README.md)。本次不是正式版本发布。
+
+从主菜单可进入[算法竞技场](docs/arena.md)，提交两套出招规则、换边对战、比较同组得分并查看逐拍战报。
 
 ## 从源码运行
 
@@ -48,4 +50,4 @@ Python 入口保留语法检查，分别在独立进程运行根 tests 递归发
 
 旧环境为 31 动作、双人 156 维截断观测，不能直接替代现版 33 招核心。仓库没有完整训练入口、训练记录或可复查评测；本轮没有加载或训练模型，见 [模型说明](docs/model-card.md) 和 [来源署名](CREDITS.md)。
 
-单人难度／时限尚未下传；跨设备、跨 DPI、Windows 和新安装包未验；欢迎历史长帧、完整页面进出及写盘后 setFullScreen 异常仍保留；图鉴景深／退场与高窗口适配已纳入本次前端整合。当前状态见 [WORK_START_HERE](WORK_START_HERE.md)、[已知问题](docs/known-issues.md) 与 [本轮报告](docs/results/frontend-main-20261006/README.md)。
+单人难度已下传，时限仍为不限时；跨设备、跨 DPI、Windows 和新安装包未验；欢迎历史长帧、完整页面进出及写盘后 setFullScreen 异常仍保留；图鉴景深／退场与高窗口适配已纳入本次前端整合。当前状态见 [WORK_START_HERE](WORK_START_HERE.md)、[已知问题](docs/known-issues.md) 与 [本轮报告](docs/results/frontend-main-20261006/README.md)。

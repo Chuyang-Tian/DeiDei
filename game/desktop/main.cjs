@@ -48,12 +48,18 @@ app.whenReady().then(async()=>{
       if(event.sender!==window.webContents||event.senderFrame!==window.webContents.mainFrame||event.senderFrame.url!=='app://desktop/index.html') throw new Error('INVALID_SENDER');
       if(args.length!==(hasPayload?1:0)||Buffer.byteLength(JSON.stringify(args))>4096) throw new Error('INVALID_INPUT');
       return {ok:true,data:await fn(args[0])};
-    }catch(e){const safe=/^[A-Z_]+$/.test(e.message)?e.message:'OPERATION_FAILED';return {ok:false,error:safe};}
+    }catch(e){const safe=/^(?:[A-Z_]+|LINE_[0-9]+)$/.test(e.message)?e.message:'OPERATION_FAILED';return {ok:false,error:safe};}
   });
+  let arena;
+  expose('arena.run',p=>{
+    arena ??= new (require('./arena.cjs').Arena)(app.getPath('userData'),{isPackaged:app.isPackaged,resourcesPath:process.resourcesPath,platform:process.platform});
+    return arena.run(p);
+  },true);
+  window.once('closed',()=>{void arena?.close()});
   expose('profile.read',()=>store.read());
   for(const mode of ['create','update','recover']) expose(`profile.${mode}`,p=>store.save(mode,p),true);
   expose('settings.apply',async p=>{const profile=await store.save('settings',p);window.setFullScreen(profile.settings.fullscreen);return profile;},true);
-  expose('port.startSolo',async p=>{fields(p,['profile_id','difficulty']);if(!['rookie','standard','pressure'].includes(p.difficulty))throw new Error('INVALID_INPUT');const profile=await store.read();if(!profile||p.profile_id!==profile.local_id)throw new Error('INVALID_PROFILE');return replacePort(new WorkerPort(profile,undefined,{isPackaged:app.isPackaged,resourcesPath:process.resourcesPath,platform:process.platform}),next=>next.startSolo(p.profile_id,p.difficulty));},true);
+  expose('port.startSolo',async p=>{fields(p,['profile_id','difficulty']);if(!['rookie','standard','pressure','master'].includes(p.difficulty))throw new Error('INVALID_INPUT');const profile=await store.read();if(!profile||p.profile_id!==profile.local_id)throw new Error('INVALID_PROFILE');return replacePort(new WorkerPort(profile,undefined,{isPackaged:app.isPackaged,resourcesPath:process.resourcesPath,platform:process.platform}),next=>next.startSolo(p.profile_id,p.difficulty));},true);
   expose('port.startTutorial',async p=>{fields(p,['profile_id']);const profile=await store.read();if(!profile||p.profile_id!==profile.local_id)throw new Error('INVALID_PROFILE');return replacePort(new WorkerPort(profile,undefined,{isPackaged:app.isPackaged,resourcesPath:process.resourcesPath,platform:process.platform}),next=>next.startTutorial(p.profile_id));},true);
   expose('port.tutorialNext',p=>{fields(p,['view_id']);if(!validString(p.view_id)||typeof port.tutorialNext!=='function')throw new Error('INVALID_INPUT');return port.tutorialNext(p.view_id);},true);
   expose('port.submit',p=>{fields(p,['view_id','entry_id']);if(!validString(p.view_id)||!validString(p.entry_id))throw new Error('INVALID_INPUT');return port.submit(p.view_id,p.entry_id);},true);

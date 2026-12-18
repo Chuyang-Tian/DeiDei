@@ -36,10 +36,13 @@ class SoloGame:
         self.resolution = None
         self.phase = "selecting"
         # Choose before accepting user input. Neither function receives the user's selection.
-        self.bot_entry = choose_entry(list_options(self.state, "bot_local"), self.rng)
+        self.bot_entry = self._choose_bot()
         self.tokens = {pid: self.token_rng.randrange(2) for pid in self.state["active_ids"]}
         if self.options[0]["forced"]:
             self._apply(None)
+
+    def _choose_bot(self):
+        return choose_entry(list_options(self.state, "bot_local"), self.rng)
 
     def _apply(self, entry_id: str | None) -> None:
         submissions = {}

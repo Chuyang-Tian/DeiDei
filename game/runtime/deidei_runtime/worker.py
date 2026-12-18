@@ -7,11 +7,13 @@ import unicodedata
 from .solo import SoloGame
 from .standard import StandardGame
 from .strategy import StrategicGame
+from .master import MasterGame
+from .arena import run as run_arena
 from .tutorial import TutorialGame
 from .opponent import ENTRY_MAP, OPPONENT_ID
 
 LIMIT = 1024 * 1024
-FIELDS = {"health": set(), "start_solo": {"profile_id", "nickname", "avatar_id"},
+FIELDS = {"arena": set(), "health": set(), "start_solo": {"profile_id", "nickname", "avatar_id"},
           "start_tutorial": {"profile_id", "nickname", "avatar_id"}, "tutorial_next": {"view_id"},
           "submit": {"view_id", "entry_id"}, "get_view": set(), "leave": set(), "shutdown": set()}
 
@@ -36,12 +38,15 @@ class Worker:
                 raise ValueError("INVALID_REQUEST")
             op, payload = request["op"], request["payload"]
             factory = self.solo_factory
+            if op == "arena" and isinstance(payload, dict) and not self.stopping:
+                return {"v": 1, "id": request_id, "ok": True, "data": run_arena(payload)}
             if op == "start_solo" and isinstance(payload, dict) and "difficulty" in payload:
                 payload = payload.copy()
                 level = payload.pop("difficulty")
-                if level not in ("rookie", "standard", "pressure"):
+                if level not in ("rookie", "standard", "pressure", "master"):
                     raise ValueError("INVALID_REQUEST")
-                factory = {"rookie": self.solo_factory, "standard": StandardGame, "pressure": StrategicGame}[level]
+                factory = {"rookie": self.solo_factory, "standard": StandardGame,
+                           "pressure": StrategicGame, "master": MasterGame}[level]
             if not isinstance(payload, dict) or set(payload) != FIELDS[op]:
                 raise ValueError("INVALID_REQUEST")
             if self.stopping:
@@ -81,7 +86,7 @@ class Worker:
                     data, self.solo = self.solo.leave(), None
             return {"v": 1, "id": request_id, "ok": True, "data": data}
         except ValueError as error:
-            code = str(error) if re.fullmatch(r"[A-Z_]+", str(error)) else "INVALID_REQUEST"
+            code = str(error) if re.fullmatch(r"[A-Z_]+|LINE_[0-9]+", str(error)) else "INVALID_REQUEST"
             return {"v": 1, "id": request_id, "ok": False, "error": {"code": code}}
 
 

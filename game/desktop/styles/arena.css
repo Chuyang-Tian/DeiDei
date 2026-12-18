@@ -1,0 +1,61 @@
+.difficulty-console .difficulty-selector{display:flex;align-items:center;justify-content:center;gap:3px;perspective:none;width:100%}
+.difficulty-console .difficulty-selector button:nth-child(n){transform:none;position:static;flex:1;width:auto;min-width:0;gap:4px;padding:7px 1px;border-bottom:2px solid #344450}
+.difficulty-console .difficulty-selector button[aria-pressed=true]{color:#9ff9ed;border-color:#6ae8d7;background:#1b424852}
+.menu-options .arena-link{border-left:3px solid var(--menu-cyan);color:#a4edea;min-height:40px}
+@media(max-height:760px){.menu-rail .menu-options{gap:5px}.menu-rail .menu-option-secondary+.menu-option-minor{margin-top:4px}}
+.competition{position:absolute;inset:0;overflow:auto;padding:clamp(22px,4vh,50px) clamp(24px,5vw,95px);color:#eff6f5;background:linear-gradient(103deg,#07101bef,#081321e3),url("assets/menu/menu-environment.webp") center/cover;font:15px/1.55 "Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums;user-select:text}
+.competition>header,.league-grid,.league-title,.league-outcome,.league-controls,.league-presets,.league-seats{display:flex;align-items:center;gap:14px}
+.competition>header,.league-grid{max-width:1440px;margin:auto}
+.competition>header{margin-bottom:22px}.league-meta{margin-left:auto;color:#a3bbc4}
+.competition small{font:600 11px/1.4 Consolas,monospace;letter-spacing:2px;color:#8dd2d6}
+.competition h1,.competition h2{margin:0;line-height:1.35;font-weight:700;letter-spacing:.04em}
+.competition h1{font-size:clamp(28px,3vw,42px)}.competition h2{font-size:21px}
+.league-grid{align-items:flex-start;display:grid;grid-template-columns:minmax(415px,1fr) minmax(420px,1.15fr);gap:20px}
+.league-column{display:grid;gap:18px;min-width:0}
+.competition section{background:linear-gradient(130deg,#142534eb,#0d1926ed);border:1px solid #334959;border-radius:14px;padding:clamp(16px,1.8vw,28px);box-shadow:0 12px 36px #0003;min-width:0}
+.competition .league-title,.league-outcome{justify-content:space-between;margin-bottom:18px}
+.competition button,.competition input,.competition select,.competition textarea{border:1px solid #395667;background:#0b1823;color:#f1f8f8;border-radius:7px;font:inherit;padding:9px 13px;box-shadow:none;letter-spacing:0;min-width:0;cursor:pointer;line-height:1.5}
+.competition button:hover:enabled{border-color:#80dbd7;color:#a8fff8;background:#193b44;transform:none}
+.competition :focus-visible{outline:2px solid #a6fff9;outline-offset:2px}
+.competition button:disabled{opacity:.5;cursor:default}
+.competition .launch{background:#82e3d5;color:#092528;border-color:#82e3d5;font-weight:700}
+.competition label,.league-presets{font-size:13px;color:#aec3cc}
+.competition input,.competition select{width:100%;display:block;margin-top:6px;font-size:15px}
+.competition input,.competition textarea{cursor:text;user-select:text}
+.league-seats>div,.league-controls label{flex:1;min-width:0}
+.league-seats button{width:100%;font-size:13px;border:0;padding:6px;color:#86e4d9;background:#1b394180;margin-top:5px}
+.league-seats>div+div button{color:#ffc68a;background:#43352a80}
+.league-controls{margin-top:16px;align-items:flex-end}.league-controls button{flex-shrink:0}
+.competition p{color:#acc0cb;font-size:13px;margin:12px 0 0;line-height:1.7}
+.competition [role=alert]{color:#ffb297}
+.competition table{border-collapse:collapse;width:100%;font:inherit;font-size:14px;text-align:center;table-layout:fixed}
+.competition td,.competition th{border-bottom:1px solid #273b4b;padding:10px 3px;overflow-wrap:anywhere}
+.competition th{font-size:13px;font-weight:400;color:#aac1cd;background:#0c1b28}
+.competition td:first-child,.competition th:first-child{width:11%;color:#819ba9}
+.ranking :is(td,th):nth-child(2){width:34%;text-align:left}.ranking :is(td,th):last-child{width:20%}
+.ranking td:last-child,.league-replay td:nth-child(2){color:#91eadd}.league-replay td:nth-child(4){color:#ffc88d}
+.league-replay :is(td,th):nth-child(even){width:30%}
+.league-replay>button,.league-editor details{margin-top:20px}
+.league-outcome{padding:18px 0;border-bottom:1px solid #34525f}.league-outcome strong{font-size:20px;color:#9df3e4}
+.league-empty{text-align:center;margin:13vh 0;color:#bfced5}
+.league-empty strong{font:italic 900 80px/1 Georgia;color:#74d6cf;letter-spacing:-6px}
+.league-empty h3{margin-bottom:6px}
+.league-presets{margin:16px 0;gap:8px}.league-presets button{padding:5px 10px}
+.competition textarea{resize:vertical;min-height:185px;width:100%;font:15px/1.7 Consolas,monospace;color:#c3f9ea}
+.league-editor summary{cursor:pointer;color:#90e8dd}
+.league-editor details p{display:inline-block;width:50%;margin-top:4px}
+@media(max-width:950px){.league-grid{grid-template-columns:1fr}.league-meta{display:none}.competition>header{justify-content:space-between}}
+
+.app[data-page=competition] .competition input,.app[data-page=competition] .competition textarea{color:#e1fcfa!important;background:#091822!important;border:1px solid #497287!important;border-radius:7px}
+.competition{height:100%;min-height:0;box-sizing:border-box;scroll-padding:20px}
+.competition .league-title{margin-bottom:12px}
+.competition td,.competition th{padding:7px 3px}
+.competition section{padding:clamp(14px,1.5vw,22px)}
+.competition>header{margin-bottom:16px}
+.competition .league-seats button{font-size:13px}
+.app[data-page=competition] .competition label{display:block;min-height:0;margin:0;padding:0}
+.app[data-page=competition] .league-controls input,.app[data-page=competition] .league-controls select,.app[data-page=competition] .league-controls button{height:44px;margin-bottom:0}
+
+.competition .league-compare{margin-top:12px;width:100%;font-size:14px;color:#a0eee7}
+.competition .group-scores{margin-top:12px}.competition .group-scores :is(th,td):first-child{width:22%}
+.competition .group-scores tr:last-child td{color:#a0eee7;font-weight:bold}

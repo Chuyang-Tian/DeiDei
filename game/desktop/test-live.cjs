@@ -122,3 +122,20 @@ test('idle real worker exit is detected before any read can respawn it',async()=
     assert.equal(port.bridge.serial,serial);assert.equal(port.bridge.current,null);
   } finally {await port.close();}
 });
+
+test('arena counts simultaneous illegal moves as two losses and no draw',async t=>{
+  const {Arena}=require('./arena.cjs');
+  const fs=require('node:fs/promises');
+  const dir=await fs.mkdtemp(require('node:path').join(require('node:os').tmpdir(),'deidei-arena-'));
+  const arena=new Arena(dir);
+  t.after(async()=>{await arena.close();await fs.rm(dir,{recursive:true,force:true});});
+  const add=async(name,code)=>(await arena.run({op:'add',name,code})).players.at(-1).id;
+  const left=await add('A','* -> Bi'),right=await add('B','* -> Pragon');
+  const first=await arena.run({op:'duel',left,right,seed:1});
+  assert.deepEqual(first.players.slice(-2).map(p=>[p.w,p.d,p.l]),[[0,0,1],[0,0,1]]);
+  await arena.run({op:'duel',left:'master',right,seed:2});
+  const saved=await arena.run({op:'read'});
+  assert.equal(saved.players.find(p=>p.id==='master').w,1);
+  assert.equal(saved.players.at(-1).l,2);
+  assert.deepEqual(saved.games[0].forfeits,['right']);
+});

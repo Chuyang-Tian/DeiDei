@@ -50,7 +50,7 @@ def payoff(state, human, mine, other):
             score += max(-.5,min(.5,value(players[BOT])-value(players[human])))
     return score/(1<<len(branches))
 
-def pick(state, human, history, rng):
+def pick(state, human, history, rng, score_pair=None):
     def legal(pid):
         return [o['entry_id'] for o in list_options(state,pid) if o['available']]
     mine, theirs = legal(BOT), legal(human)
@@ -92,7 +92,8 @@ def pick(state, human, history, rng):
     probs = [likelihood(m) for m in opponents]
     scale = sum(probs)
     prior = [p/scale for p in probs]
-    matrix = [[payoff(state,human,m,o) for o in opponents] for m in candidates]
+    matrix = [[score_pair(m,o) if score_pair else payoff(state,human,m,o)
+               for o in opponents] for m in candidates]
     # Blend predicted play with best replies to our evolving mixed strategy.
     visits = [0]*len(candidates)
     exposure = [0.0]*len(opponents)
